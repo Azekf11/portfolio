@@ -4,7 +4,7 @@
       "id": "pokequant",
       "title": "PokéQuant",
       "tagline": "Opening or buying? A reproducible, risk-adjusted comparison of Pokémon TCG booster opening versus buying single cards on the secondary market.",
-      "status": "Working paper, version 3 (November 2026), 14 pages",
+      "status": "Working paper on SSRN, version 3 (November 2026), 14 pages",
       "highlights": [
         "Slot-level booster model, Bayesian posteriors on community-measured pull rates and a nested Monte Carlo simulation (200 posterior draws × 20,000 runs).",
         "Under central costs the break-even booster price is 1.03 to 1.42 USD, against a retail price of 4.49 USD.",
@@ -14,7 +14,8 @@
       "links": [
         { "label": "Live demo", "url": "https://azekf11.github.io/PokeQuant/" },
         { "label": "Paper (PDF)", "url": "https://github.com/Azekf11/PokeQuant/blob/main/research/paper/paper.pdf" },
-        { "label": "DOI", "url": "https://doi.org/10.5281/zenodo.24251050" },
+        { "label": "SSRN", "url": "https://doi.org/10.2139/ssrn.7710358" },
+        { "label": "Zenodo", "url": "https://doi.org/10.5281/zenodo.24251050" },
         { "label": "Code", "url": "https://github.com/Azekf11/PokeQuant" }
       ],
       "image": "pokequant-web-demo.png",
