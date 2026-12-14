@@ -1,0 +1,61 @@
+---
+// A window: title bar with a close control, optional toolbar, body, optional status bar.
+//   closeHref set   -> the close control is a link to the parent view (works without JS).
+//   closeHref unset -> the close control is a button that hides the window (desktop only).
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  icon: IconName;
+  closeLabel: string;
+  closeHref?: string;
+  class?: string;
+}
+
+const { id, title, icon, closeLabel, closeHref, class: className } = Astro.props;
+const titleId = `${id}-title`;
+const closeIcon = `<svg viewBox="0 0 8 7" width="8" height="7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z" fill="currentColor"/></svg>`;
+---
+
+<section
+  class:list={['window', className]}
+  id={id}
+  aria-labelledby={titleId}
+  data-window={id}
+  data-title={title}
+  tabindex="-1"
+>
+  <div class="title-bar">
+    <p class="title-bar-text" id={titleId}>
+      <Icon name={icon} size={16} />
+      <span>{title}</span>
+    </p>
+    <div class="title-bar-controls">
+      {
+        closeHref ? (
+          <a class="ctl" href={closeHref} aria-label={closeLabel} title="Close" set:html={closeIcon} />
+        ) : (
+          <button class="ctl" type="button" aria-label={closeLabel} title="Close" data-close={id} set:html={closeIcon} />
+        )
+      }
+    </div>
+  </div>
+  {
+    Astro.slots.has('toolbar') && (
+      <div class="toolbar">
+        <slot name="toolbar" />
+      </div>
+    )
+  }
+  <div class="window-body">
+    <slot />
+  </div>
+  {
+    Astro.slots.has('status') && (
+      <div class="status-bar">
+        <slot name="status" />
+      </div>
+    )
+  }
+</section>

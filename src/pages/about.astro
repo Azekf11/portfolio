@@ -1,0 +1,23 @@
+---
+import Desktop from '../layouts/Desktop.astro';
+import Window from '../components/Window.astro';
+import site from '../data/site.json';
+---
+
+<Desktop title={`About · ${site.name}`} current="about" task="about.txt">
+  <Window id="about-file" title="about.txt" icon="text" closeHref="/" closeLabel="Close about.txt, back to the desktop">
+    <Fragment slot="toolbar">
+      <a class="btn" href="/">← Back</a>
+      <a class="btn" href="/projects/">Projects</a>
+      <a class="btn" href="/contact/">contact.txt</a>
+    </Fragment>
+    <article class="document">
+      <h1>{site.name}</h1>
+      <p class="lede">{site.role}</p>
+      <p class="kicker">{site.themes}</p>
+      <p>{site.bio}</p>
+      <p><strong>Languages:</strong> {site.languages.join(', ')}.</p>
+    </article>
+    <p slot="status" class="status-field">C:\{site.handle}\about.txt</p>
+  </Window>
+</Desktop>

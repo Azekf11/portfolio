@@ -23,16 +23,15 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta name="author" content={site.name} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f7f8f8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1214" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#3b8580" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16302f" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={`${site.name} · Portfolio`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

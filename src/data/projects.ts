@@ -46,3 +46,13 @@ export function byCategory(category: Category): Project[] {
   return projects.filter((p) => p.category === category).sort((a, b) => a.order - b.order);
 }
 
+/** Every project, featured first, each category in its own order. */
+export function allProjects(): Project[] {
+  return [...byCategory('featured'), ...byCategory('learning')];
+}
+
+/** URL of a project's own window. */
+export function projectHref(p: Project): string {
+  return `/projects/${p.id}/`;
+}
+

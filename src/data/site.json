@@ -1,6 +1,8 @@
 {
   "name": "Anh-Vu Ta",
+  "handle": "anhvu-ta",
   "role": "Engineering student in quantitative finance (M1), ECE Paris",
+  "themes": "Markets · Data · Applied AI",
   "bio": "I like building things around markets, data and applied AI. Some projects are long and structured, others are quick experiments I wanted to try.",
   "languages": [
     "French",
@@ -14,24 +16,27 @@
     "linkedin": "https://www.linkedin.com/in/anhvu-ta/"
   },
   "skills": [
-    "Python",
-    "NumPy",
-    "pandas",
-    "SciPy",
-    "SQL",
-    "Bayesian statistics",
-    "Monte Carlo",
-    "Risk metrics",
-    "Portfolio optimization",
-    "Backtesting",
-    "Data visualization",
-    "TypeScript",
-    "Next.js",
-    "FastAPI",
-    "Supabase",
-    "Docker",
-    "Git & GitHub Actions",
-    "Java",
-    "C"
+    {
+      "group": "Languages",
+      "items": ["Python", "SQL", "TypeScript", "Java", "C"]
+    },
+    {
+      "group": "Data & quant",
+      "items": [
+        "NumPy",
+        "pandas",
+        "SciPy",
+        "Bayesian statistics",
+        "Monte Carlo",
+        "Risk metrics",
+        "Portfolio optimization",
+        "Backtesting",
+        "Data visualization"
+      ]
+    },
+    {
+      "group": "Web & tooling",
+      "items": ["Next.js", "FastAPI", "Supabase", "Docker", "Git & GitHub Actions"]
+    }
   ]
 }

@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import ExtLink from './ExtLink.astro';
+import site from '../data/site.json';
+
+const github = site.contact.github.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const linkedin = site.contact.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<dl class="contact-list">
+  <div class="contact-row">
+    <dt><Icon name="mail" size={20} /> E-mail</dt>
+    <dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
+  </div>
+  <div class="contact-row">
+    <dt><Icon name="globe" size={20} /> GitHub</dt>
+    <dd><ExtLink href={site.contact.github}>{github}</ExtLink></dd>
+  </div>
+  {
+    site.contact.linkedin && (
+      <div class="contact-row">
+        <dt>
+          <Icon name="globe" size={20} /> LinkedIn
+        </dt>
+        <dd>
+          <ExtLink href={site.contact.linkedin}>{linkedin}</ExtLink>
+        </dd>
+      </div>
+    )
+  }
+</dl>

@@ -1,0 +1,118 @@
+---
+import { Picture } from 'astro:assets';
+import Desktop from '../../layouts/Desktop.astro';
+import Window from '../../components/Window.astro';
+import ExtLink from '../../components/ExtLink.astro';
+import site from '../../data/site.json';
+import { allProjects, projectHref, projectImage, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return allProjects().map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const list = allProjects();
+const index = list.findIndex((p) => p.id === project.id);
+const prev = list[index - 1];
+const next = list[index + 1];
+const image = projectImage(project.image);
+const path = `C:\\${site.handle}\\projects\\${project.category === 'learning' ? 'learning\\' : ''}${project.id}`;
+---
+
+<Desktop
+  title={`${project.title} · ${site.name}`}
+  description={project.tagline}
+  current="projects"
+  task={project.title}
+>
+  <Window
+    id="project"
+    title={path}
+    icon={project.category === 'learning' ? 'script' : 'program'}
+    closeHref="/projects/"
+    closeLabel={`Close ${project.title}, back to the projects folder`}
+  >
+    <Fragment slot="toolbar">
+      <a class="btn" href="/projects/">← Back</a>
+      <span class="toolbar-spacer"></span>
+      {
+        prev && (
+          <a class="btn" href={projectHref(prev)} rel="prev">
+            ‹ <span class="sr-only">Previous project: </span>
+            {prev.title}
+          </a>
+        )
+      }
+      {
+        next && (
+          <a class="btn" href={projectHref(next)} rel="next">
+            <span class="sr-only">Next project: </span>
+            {next.title} ›
+          </a>
+        )
+      }
+    </Fragment>
+
+    <article class="document project-doc">
+      <header class="project-head">
+        <p class="kicker">{project.category === 'learning' ? 'Learning project' : 'Main project'}</p>
+        <h1>{project.title}</h1>
+        {project.status && <p class="project-status">{project.status}</p>}
+      </header>
+      <p class="lede">{project.tagline}</p>
+
+      <div class="button-row project-links" role="group" aria-label={`${project.title} links`}>
+        {
+          project.links.map((l) => (
+            <ExtLink class="btn" href={l.url}>
+              {l.label}
+            </ExtLink>
+          ))
+        }
+      </div>
+
+      {
+        image && (
+          <figure class="preview">
+            <Picture
+              src={image}
+              alt={project.imageAlt ?? ''}
+              formats={['avif', 'webp']}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 60rem) 52rem, 100vw"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        )
+      }
+
+      {
+        project.highlights.length > 0 && (
+          <section aria-labelledby="key-points">
+            <h2 id="key-points">Key points</h2>
+            <ul class="highlights">
+              {project.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <section aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="chips">{project.stack.map((s) => <li>{s}</li>)}</ul>
+      </section>
+    </article>
+
+    <Fragment slot="status">
+      <p class="status-field">Project {index + 1} of {list.length}</p>
+      <p class="status-field">{project.links.length} link(s)</p>
+    </Fragment>
+  </Window>
+</Desktop>
