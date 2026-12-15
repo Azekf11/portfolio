@@ -68,7 +68,24 @@ const icons = [
   .map(([label, icon], i) => icon(48, 52 + i * 98) + `<text x="73" y="${122 + i * 98}" text-anchor="middle" font-family="${UI}" font-size="15" fill="#f4f1ea">${label}</text>`)
   .join('');
 
-const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+// The photo sits in a sunken frame on the left of the window, like a picture opened on the desktop.
+const photo = await sharp(fileURLToPath(new URL('../src/assets/photo/anhvu-ta.jpg', import.meta.url)))
+  .resize(448, 448)
+  .jpeg({ quality: 88 })
+  .toBuffer();
+const photoUri = `data:image/jpeg;base64,${photo.toString('base64')}`;
+
+// Wrap the role over lines of at most `max` characters.
+const wrap = (text, max) =>
+  text.split(' ').reduce((lines, word) => {
+    const last = lines[lines.length - 1];
+    if (last && (last + ' ' + word).length <= max) lines[lines.length - 1] = last + ' ' + word;
+    else lines.push(word);
+    return lines;
+  }, []);
+const roleLines = wrap(site.role, 36);
+
+const og = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <filter id="grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" seed="7"/>
@@ -90,13 +107,19 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   ${bevel(1021, 65, 26, 22)}
   <path d="M1028 71l12 10M1040 71l-12 10" stroke="${c.ink}" stroke-width="2.4"/>
   ${sunken(180, 106, 860, 346, '#f7f4ee')}
-  <text x="222" y="210" font-family="${SERIF}" font-size="78" font-weight="700" fill="${c.ink}">${esc(site.name)}</text>
-  <rect x="662" y="152" width="5" height="66" fill="${c.ta}"/>
-  <text x="225" y="262" font-family="${UI}" font-size="24" fill="#45504c">${esc(site.role)}</text>
-  <text x="225" y="306" font-family="${UI}" font-size="22" font-weight="700" fill="${c.ta}">${esc(site.themes)}</text>
-  <line x1="225" y1="350" x2="1000" y2="350" stroke="#d8d3c8" stroke-dasharray="4 5"/>
-  <text x="225" y="392" font-family="${MONO}" font-size="19" fill="#6a716d" xml:space="preserve">C:\\${esc(site.handle)}\\  projects/  about.txt  skills.txt  contact.txt</text>
-  <text x="225" y="426" font-family="${MONO}" font-size="17" fill="#8a8f8b">${projects.length} projects · 1 working paper · ${esc(site.languages.join(' / '))}</text>
+
+  <!-- photo -->
+  ${sunken(212, 134, 236, 236, c.face)}
+  <image x="218" y="140" width="224" height="224" href="${photoUri}" xlink:href="${photoUri}" preserveAspectRatio="xMidYMid slice"/>
+  <text x="214" y="398" font-family="${MONO}" font-size="15" fill="#8a8f8b">${esc(site.handle)}.jpg</text>
+
+  <!-- text -->
+  <text x="484" y="200" font-family="${SERIF}" font-size="70" font-weight="700" fill="${c.ink}">${esc(site.name)}</text>
+  ${roleLines.map((l, i) => `<text x="487" y="${246 + i * 30}" font-family="${UI}" font-size="22" fill="#45504c">${esc(l)}</text>`).join('')}
+  <text x="487" y="${246 + roleLines.length * 30 + 16}" font-family="${UI}" font-size="21" font-weight="700" fill="${c.ta}">${esc(site.themes)}</text>
+  <line x1="487" y1="362" x2="1004" y2="362" stroke="#d8d3c8" stroke-dasharray="4 5"/>
+  <text x="487" y="396" font-family="${MONO}" font-size="18" fill="#6a716d" xml:space="preserve">projects/  about.txt  skills.txt  contact.txt</text>
+  <text x="487" y="426" font-family="${MONO}" font-size="16" fill="#8a8f8b">${projects.length} projects · 1 working paper</text>
 
   <!-- sticky note -->
   <g transform="translate(905 418) rotate(-4)">
@@ -106,7 +129,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
     <text x="18" y="56" font-family="${HAND}" font-size="25" fill="#3a3326">papers, demos</text>
     <text x="18" y="90" font-family="${HAND}" font-size="25" fill="#3a3326">&amp; the code →</text>
   </g>
-  <g transform="translate(880 196) scale(1.4)"><path d="M0 0v17l4-4 3 7 3-1-3-7h6z" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></g>
+  <g transform="translate(968 150) scale(1.4)"><path d="M0 0v17l4-4 3 7 3-1-3-7h6z" fill="#ffffff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></g>
 
   <!-- taskbar -->
   <rect x="0" y="582" width="1200" height="48" fill="${c.face}"/>

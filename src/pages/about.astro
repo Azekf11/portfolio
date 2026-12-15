@@ -1,7 +1,9 @@
 ---
+import { Picture } from 'astro:assets';
 import Desktop from '../layouts/Desktop.astro';
 import Window from '../components/Window.astro';
 import site from '../data/site.json';
+import portrait from '../assets/photo/anhvu-ta.jpg';
 ---
 
 <Desktop title={`About · ${site.name}`} current="about" task="about.txt">
@@ -12,6 +14,9 @@ import site from '../data/site.json';
       <a class="btn" href="/contact/">contact.txt</a>
     </Fragment>
     <article class="document">
+      <figure class="portrait portrait-doc">
+        <Picture src={portrait} formats={['avif', 'webp']} widths={[180, 360]} sizes="180px" alt={`Portrait of ${site.name}`} />
+      </figure>
       <h1>{site.name}</h1>
       <p class="lede">{site.role}</p>
       <p class="kicker">{site.themes}</p>

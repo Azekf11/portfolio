@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import Desktop from '../layouts/Desktop.astro';
 import Window from '../components/Window.astro';
 import ExtLink from '../components/ExtLink.astro';
@@ -7,6 +8,7 @@ import SkillsView from '../components/SkillsView.astro';
 import ContactView from '../components/ContactView.astro';
 import site from '../data/site.json';
 import { allProjects } from '../data/projects';
+import portrait from '../assets/photo/anhvu-ta.jpg';
 
 const projectCount = allProjects().length;
 const skillCount = site.skills.reduce((n, g) => n + g.items.length, 0);
@@ -24,7 +26,9 @@ const tabs = [
 <Desktop current="home">
   <Window id="about" title={`about.txt — ${site.name}`} icon="text" closeLabel="Close the about window">
     <div class="about">
-      <div class="monogram" aria-hidden="true"><span>AVT</span></div>
+      <figure class="portrait">
+        <Picture src={portrait} formats={['avif', 'webp']} widths={[132, 264, 400]} sizes="(max-width: 640px) 112px, 150px" alt={`Portrait of ${site.name}`} loading="eager" />
+      </figure>
       <div class="about-main">
         <h1 class="name">{site.name}</h1>
         <dl class="facts">
