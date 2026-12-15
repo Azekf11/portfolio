@@ -1,0 +1,21 @@
+---
+import Desktop from '../layouts/Desktop.astro';
+import Window from '../components/Window.astro';
+import ContactView from '../components/ContactView.astro';
+import site from '../data/site.json';
+---
+
+<Desktop title={`Contact · ${site.name}`} current="contact" task="contact.txt">
+  <Window id="contact-file" title="contact.txt" icon="text" closeHref="/" closeLabel="Close contact.txt, back to the desktop">
+    <Fragment slot="toolbar">
+      <a class="btn" href="/">← Back</a>
+      <a class="btn" href={`mailto:${site.contact.email}`}>E-mail…</a>
+    </Fragment>
+    <article class="document">
+      <h1>Contact</h1>
+      <p class="lede">The quickest way to reach me is by email.</p>
+      <ContactView />
+    </article>
+    <p slot="status" class="status-field">C:\{site.handle}\contact.txt</p>
+  </Window>
+</Desktop>

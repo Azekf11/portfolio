@@ -1,17 +1,22 @@
 ---
-import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
+import Desktop from '../layouts/Desktop.astro';
+import Window from '../components/Window.astro';
+import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
 ---
 
-<Base title={`Page not found · ${site.name}`} noindex>
-  <Header />
-  <main id="main" class="wrap notfound">
-    <p class="eyebrow">404</p>
-    <h1>Page not found</h1>
-    <p>This page does not exist, or it has moved.</p>
-    <div class="actions">
-      <a class="btn primary" href="/">Back to the home page</a>
+<Desktop title={`Page not found · ${site.name}`} noindex task="Error">
+  <Window id="error" class="dialog" title={`${site.handle} — Error`} icon="error" closeHref="/" closeLabel="Close, back to the desktop">
+    <div class="dialog-body">
+      <Icon name="error" />
+      <div>
+        <h1>Page not found</h1>
+        <p>This page does not exist, or it has moved.</p>
+      </div>
     </div>
-  </main>
-</Base>
+    <div class="button-row dialog-actions">
+      <a class="btn" href="/">Back to the desktop</a>
+      <a class="btn" href="/projects/">Open projects</a>
+    </div>
+  </Window>
+</Desktop>

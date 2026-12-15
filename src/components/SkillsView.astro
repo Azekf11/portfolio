@@ -1,0 +1,25 @@
+---
+import site from '../data/site.json';
+
+interface Props {
+  level?: 2 | 3;
+}
+
+const { level = 2 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+
+<div class="skills-view">
+  {
+    site.skills.map((g) => (
+      <div class="skill-group">
+        <H class="skill-title">{g.group}</H>
+        <ul class="chips">
+          {g.items.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

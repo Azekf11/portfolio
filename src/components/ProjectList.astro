@@ -1,0 +1,59 @@
+---
+// The projects folder: main projects first, then the learning/ subfolder.
+import Icon from './Icon.astro';
+import { byCategory, projectHref } from '../data/projects';
+
+interface Props {
+  /** Heading level of the two group titles. */
+  level?: 2 | 3;
+}
+
+const { level = 2 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const groups = [
+  {
+    id: 'featured',
+    title: 'Main projects',
+    path: 'projects/',
+    note: 'Each project links to its code. The descriptions and figures come from the repositories themselves.',
+    items: byCategory('featured'),
+    icon: 'program' as const,
+  },
+  {
+    id: 'learning',
+    title: 'Learning',
+    path: 'projects/learning/',
+    note: 'Smaller projects, done to learn a tool or a technique.',
+    items: byCategory('learning'),
+    icon: 'script' as const,
+  },
+].filter((g) => g.items.length > 0);
+---
+
+<div class="file-view">
+  {
+    groups.map((g) => (
+      <div class="file-group">
+        <div class="group-head">
+          <Icon name="folder-open" size={16} />
+          <H class="group-title" id={`group-${g.id}-${level}`}>
+            {g.title} <span class="group-path">{g.path}</span>
+          </H>
+        </div>
+        <p class="group-note">{g.note}</p>
+        <ul class="file-list" aria-labelledby={`group-${g.id}-${level}`}>
+          {g.items.map((p) => (
+            <li class="file-row">
+              <a class="file" href={projectHref(p)}>
+                <Icon name={g.icon} size={20} />
+                <span class="file-name">{p.title}</span>
+              </a>
+              <span class="file-desc">{p.tagline}</span>
+              <span class="file-meta">{p.stack.slice(0, 3).join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

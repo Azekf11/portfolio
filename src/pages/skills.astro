@@ -1,0 +1,26 @@
+---
+import Desktop from '../layouts/Desktop.astro';
+import Window from '../components/Window.astro';
+import SkillsView from '../components/SkillsView.astro';
+import site from '../data/site.json';
+
+const count = site.skills.reduce((n, g) => n + g.items.length, 0);
+---
+
+<Desktop title={`Skills · ${site.name}`} current="skills" task="skills.txt">
+  <Window id="skills-file" title="skills.txt" icon="text" closeHref="/" closeLabel="Close skills.txt, back to the desktop">
+    <Fragment slot="toolbar">
+      <a class="btn" href="/">← Back</a>
+      <a class="btn" href="/projects/">Projects</a>
+    </Fragment>
+    <article class="document">
+      <h1>Skills</h1>
+      <p class="lede">Tools and methods I work with.</p>
+      <SkillsView level={2} />
+    </article>
+    <Fragment slot="status">
+      <p class="status-field">{count} item(s)</p>
+      <p class="status-field">{site.skills.length} groups</p>
+    </Fragment>
+  </Window>
+</Desktop>

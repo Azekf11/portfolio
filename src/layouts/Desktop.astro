@@ -1,0 +1,75 @@
+---
+// The desktop around every page: file icons on the left (the site navigation),
+// windows in the middle, a taskbar at the bottom.
+import Base from './Base.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import site from '../data/site.json';
+
+export type Section = 'home' | 'about' | 'projects' | 'skills' | 'contact';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  current?: Section;
+  /** Label of the open window shown in the taskbar on inner pages. */
+  task?: string;
+}
+
+const { title, description, noindex, current, task } = Astro.props;
+
+const icons: { id: Section; label: string; href: string; icon: IconName }[] = [
+  { id: 'home', label: site.handle, href: '/', icon: 'computer' },
+  { id: 'about', label: 'about.txt', href: '/about/', icon: 'text' },
+  { id: 'projects', label: 'projects', href: '/projects/', icon: 'folder' },
+  { id: 'skills', label: 'skills.txt', href: '/skills/', icon: 'text' },
+  { id: 'contact', label: 'contact.txt', href: '/contact/', icon: 'text' },
+];
+---
+
+<Base title={title} description={description} noindex={noindex}>
+  <div class="desktop">
+    <nav class="desktop-icons" aria-label="Main">
+      {
+        icons.map((i) => (
+          <a
+            class="desktop-icon"
+            href={i.href}
+            aria-current={current === i.id ? 'page' : undefined}
+            data-nav={i.id}
+          >
+            <Icon name={current === i.id && i.icon === 'folder' ? 'folder-open' : i.icon} />
+            <span class="desktop-icon-label">
+              {i.id === 'home' && <span class="sr-only">Desktop: </span>}
+              {i.label}
+            </span>
+          </a>
+        ))
+      }
+    </nav>
+    <main id="main" class="desktop-windows">
+      <slot />
+    </main>
+  </div>
+
+  <footer class="taskbar">
+    <a class="btn start" href="/" title="Back to the desktop">
+      <span class="start-mark" aria-hidden="true">AVT</span>
+      <strong>{site.name}</strong>
+    </a>
+    <div class="tasks" data-tasks>
+      {task && <span class="task is-active">{task}</span>}
+    </div>
+    <div class="tray">
+      <span class="tray-text">{site.themes}</span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z M7 0h2v3H7z M7 13h2v3H7z M0 7h3v2H0z M13 7h3v2h-3z M2 2h2v2H2z M12 2h2v2h-2z M2 12h2v2H2z M12 12h2v2h-2z" fill="currentColor" />
+        </svg>
+        <svg class="moon" viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M6 1h4v1H8v1H7v2H6v6h1v1h1v1h2v1h3v1h-1v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+</Base>

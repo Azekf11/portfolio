@@ -32,15 +32,15 @@ Add an object to the `projects` array:
 | Field | Required | Notes |
 |---|---|---|
 | `id` | yes | Unique, lowercase, with dashes. |
-| `title` | yes | Shown as the card heading. |
+| `title` | yes | File name in the projects folder and heading of the project window. |
 | `tagline` | yes | Short description. |
 | `status` | no | Leave `""` to hide it. |
 | `highlights` | yes | Can be `[]`. |
-| `stack` | yes | Shown on the project card. The Skills section is a separate list, `skills` in `src/data/site.json`. |
+| `stack` | yes | Shown in the project window and, first three items, in the projects folder. The Skills window is a separate list, `skills` in `src/data/site.json` (grouped). |
 | `links` | yes | Each link opens in a new tab. |
-| `image` | no | File name in `src/assets/projects/`. Leave `""` for a card without an image. |
+| `image` | no | File name in `src/assets/projects/`, shown in the project window. Leave `""` for none. |
 | `imageAlt` | if `image` | Describes the screenshot for screen readers. |
-| `category` | yes | `"featured"` or `"learning"`. |
+| `category` | yes | `"featured"` (main projects) or `"learning"` (the `learning/` subfolder). |
 | `order` | yes | Position inside its category, 1 first. |
 
 ## 2. Add the screenshot (optional)
@@ -61,6 +61,6 @@ Vercel rebuilds and publishes the site on every push to `main`, usually in under
 
 ## Changing the name, role or contact links
 
-Edit [`src/data/site.json`](../src/data/site.json). To show a LinkedIn button, put the profile URL
-in `contact.linkedin` (it is hidden while empty). After changing the name or the role, run
+Edit [`src/data/site.json`](../src/data/site.json). Skills are grouped (`skills[].group`, `skills[].items`). To show a LinkedIn button, put the profile URL
+in `contact.linkedin` (it is hidden while empty). After changing the name, the role or the themes, run
 `npm run images` and commit the files it rewrites in `public/` (favicon and preview image).

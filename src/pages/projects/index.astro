@@ -1,0 +1,36 @@
+---
+import Desktop from '../../layouts/Desktop.astro';
+import Window from '../../components/Window.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import site from '../../data/site.json';
+import { byCategory } from '../../data/projects';
+
+const featured = byCategory('featured').length;
+const learning = byCategory('learning').length;
+---
+
+<Desktop
+  title={`Projects · ${site.name}`}
+  description={`Projects by ${site.name} around markets, data and applied AI: papers, live demos and code.`}
+  current="projects"
+  task="projects"
+>
+  <Window
+    id="projects-folder"
+    title={`C:\\${site.handle}\\projects`}
+    icon="folder-open"
+    closeHref="/"
+    closeLabel="Close the projects folder, back to the desktop"
+  >
+    <Fragment slot="toolbar">
+      <a class="btn" href="/">← Back</a>
+      <span class="address" aria-hidden="true">C:\{site.handle}\projects\</span>
+    </Fragment>
+    <h1 class="sr-only">Projects</h1>
+    <ProjectList level={2} />
+    <Fragment slot="status">
+      <p class="status-field">{featured + learning} object(s)</p>
+      <p class="status-field">{featured} main · {learning} learning</p>
+    </Fragment>
+  </Window>
+</Desktop>
