@@ -1,4 +1,7 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import '../styles/global.css';
 import site from '../data/site.json';
 
@@ -10,7 +13,10 @@ interface Props {
 
 const { title = `${site.name} · ${site.role}`, description = site.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+// The share image URL carries a hash of the file, so LinkedIn and other link previews,
+// which cache images by URL, fetch the new picture whenever public/og.png changes.
+const ogVersion = createHash('sha256').update(readFileSync(join(process.cwd(), 'public', 'og.png'))).digest('hex').slice(0, 8);
+const ogImage = new URL(`/og.png?v=${ogVersion}`, Astro.site);
 ---
 
 <!doctype html>

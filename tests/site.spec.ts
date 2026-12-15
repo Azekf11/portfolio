@@ -132,7 +132,7 @@ test('no page scrolls sideways', async ({ page }) => {
 test('meta tags, sitemap, robots and 404 are in place', async ({ page, request }) => {
   await page.goto('/');
   const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-  expect(og).toMatch(/\/og\.png$/);
+  expect(og).toMatch(/\/og\.png\?v=[0-9a-f]{8}$/);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', new RegExp(site.name));
   expect(await page.locator('meta[name="generator"]').count()).toBe(0);
