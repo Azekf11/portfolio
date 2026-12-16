@@ -64,6 +64,25 @@
       "order": 3
     },
     {
+      "id": "tailrisk",
+      "title": "TailRisk",
+      "tagline": "One-day Value at Risk and Expected Shortfall of a fixed four-ETF portfolio, measured three ways (historical, normal, Monte Carlo) and backtested out of sample.",
+      "status": "December 2026",
+      "highlights": [
+        "Historical, normal and Student t Monte Carlo VaR and ES, re-estimated every day on a 500-day window, over 5,012 out-of-sample days with no look-ahead.",
+        "At 99 %, all three methods are exceeded too often (75, 119 and 91 exceptions against about 50 expected), and the Kupiec test rejects each of them.",
+        "Exceptions cluster in 2008 and 2020, so the Christoffersen test rejects independence for every method; the method was written down before the first run."
+      ],
+      "stack": ["Python", "pandas", "SciPy", "Monte Carlo", "Risk metrics"],
+      "links": [
+        { "label": "Code", "url": "https://github.com/Azekf11/TailRisk" }
+      ],
+      "image": "tailrisk-web-demo.png",
+      "imageAlt": "The TailRisk web demo: VaR exceptions against the expected count for each method at 95 and 99 percent.",
+      "category": "featured",
+      "order": 4
+    },
+    {
       "id": "python-fake-job-scraper",
       "title": "Python job listings scraper",
       "tagline": "A small web scraper that collects the 100 job listings of the Fake Python Jobs site and saves them to a CSV file.",
