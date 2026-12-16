@@ -66,12 +66,12 @@
     {
       "id": "tailrisk",
       "title": "TailRisk",
-      "tagline": "One-day Value at Risk and Expected Shortfall of a fixed four-ETF portfolio, measured three ways (historical, normal, Monte Carlo) and backtested out of sample.",
+      "tagline": "One-day Value at Risk and Expected Shortfall of a fixed four-ETF portfolio, measured three ways (historical, normal, Monte Carlo), backtested out of sample, then extended with volatility scaling and a formal ES test.",
       "status": "December 2026",
       "highlights": [
         "Historical, normal and Student t Monte Carlo VaR and ES, re-estimated every day on a 500-day window, over 5,012 out-of-sample days with no look-ahead.",
         "At 99 %, all three methods are exceeded too often (75, 119 and 91 exceptions against about 50 expected), and the Kupiec test rejects each of them.",
-        "Exceptions cluster in 2008 and 2020, so the Christoffersen test rejects independence for every method; the method was written down before the first run."
+        "Exceptions cluster in crises. A second step, written down before being run, adds filtered historical simulation: 68 exceptions at 99 %, not rejected by the unconditional ES test, and never in the Basel red zone."
       ],
       "stack": ["Python", "pandas", "SciPy", "Monte Carlo", "Risk metrics"],
       "links": [
