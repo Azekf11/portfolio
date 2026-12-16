@@ -78,7 +78,7 @@
         { "label": "Code", "url": "https://github.com/Azekf11/TailRisk" }
       ],
       "image": "tailrisk-web-demo.png",
-      "imageAlt": "The TailRisk web demo: VaR exceptions against the expected count for each method at 95 and 99 percent.",
+      "imageAlt": "The TailRisk web demo: the question, the portfolio set-up and the main result at 99 percent.",
       "category": "featured",
       "order": 4
     },
