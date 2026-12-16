@@ -75,6 +75,7 @@
       ],
       "stack": ["Python", "pandas", "SciPy", "Monte Carlo", "Risk metrics"],
       "links": [
+        { "label": "Live demo", "url": "https://azekf11.github.io/TailRisk/" },
         { "label": "Code", "url": "https://github.com/Azekf11/TailRisk" }
       ],
       "image": "tailrisk-web-demo.png",
